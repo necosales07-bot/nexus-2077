@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS 2077 | My Portfolio</title>
+
+<style>
+
+/* ===== GENERAL SETTINGS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --cyan: #00ffff;
+    --purple: #a855f7;
+    --pink: #ff00aa;
+    --bg: #070710;
+    --card: #10101d;
+    --text: #ffffff;
+    --muted: #9999aa;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    linear-gradient(#00ffff08 1px, transparent 1px),
+    linear-gradient(90deg, #00ffff08 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== NAVIGATION ===== */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #070710dd;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        90deg, cyan, #a855f7, #ff00aa, cyan
+    );
+    background-size: 300%;
+    color: transparent;
+    background-clip: text;
+    animation: rgb 5s linear infinite;
+}
+
+@keyframes rgb {
+    to {
+        background-position: 300%;
+    }
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    color: cyan;
+    font-size: 27px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== COMMON SECTIONS ===== */
+
+section {
+    padding: 110px 9%;
+}
+
+.section-label {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.highlight {
+    color: var(--cyan);
+    text-shadow: 0 0 15px #00ffff66;
+}
+
+/* ===== HOME ===== */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding-top: 130px;
+}
+
+.status {
+    border: 1px solid #00ffff55;
+    padding: 9px 20px;
+    border-radius: 30px;
+    color: cyan;
+    font-size: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px #00ffff22;
+}
+
+.hero-title {
+    font-size: clamp(45px, 10vw, 100px);
+    font-weight: 900;
+    background: linear-gradient(
+        90deg, cyan, #a855f7, #ff00aa, cyan
+    );
+    background-size: 300%;
+    color: transparent;
+    background-clip: text;
+    animation: rgb 5s linear infinite;
+}
+
+.hero-subtitle {
+    color: #ddd;
+    font-size: clamp(17px, 3vw, 25px);
+    margin-top: 15px;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 20px auto 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: transparent;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--cyan);
+    color: #000;
+    box-shadow: 0 0 25px var(--cyan);
+    transform: translateY(-4px);
+}
+
+.btn.secondary {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+.btn.secondary:hover {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 0 25px var(--purple);
+}
+
+.clock {
+    margin-top: 45px;
+    color: cyan;
+    letter-spacing: 4px;
+    font-size: 18px;
+    text-shadow: 0 0 15px cyan;
+}
+
+/* ===== ABOUT ===== */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.profile-box {
+    min-height: 300px;
+    background: linear-gradient(
+        135deg, #00ffff20, #a855f720
+    );
+    border: 1px solid #00ffff66;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    box-shadow: 0 0 30px #00ffff15;
+}
+
+.about-text {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.about-text h3 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+/* ===== SKILLS ===== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 1fr)
+    );
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid #ffffff18;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: cyan;
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #00ffff25;
+}
+
+.skill-card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: cyan;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ===== PROJECTS ===== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid #ffffff18;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 0 25px #a855f733;
+}
+
+.project-image {
+    height: 160px;
+    background: linear-gradient(
+        135deg, #00ffff22, #a855f755, #ff00aa33
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+}
+
+.project-info {
+    padding: 23px;
+}
+
+.project-info h3 {
+    color: cyan;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #00ffff44;
+    border-radius: 15px;
+    padding: 40px 25px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #080812;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+    border-color: cyan;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    border-top: 1px solid #ffffff18;
+    padding: 30px 10px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+footer span {
+    color: cyan;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width: 768px) {
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #10101d;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 85px 7%;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">NEXUS 2077.</div>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation">☰</button>
+
+    <nav id="nav">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME SECTION -->
+
+<section id="home">
+
+    <div class="status">
+        ● SYSTEM ONLINE | FUTURE DEVELOPER
+    </div>
+
+    <h1 class="hero-title">NEXUS 2077</h1>
+
+    <h2 class="hero-subtitle">
+        Hello, I'm <span class="highlight">YOUR NAME</span>
+    </h2>
+
+    <p class="hero-description">
+        An IT student passionate about technology,
+        programming, and creating amazing digital
+        experiences. Welcome to my digital universe.
+    </p>
+
+    <div class="buttons">
+
+        <a href="#projects" class="btn">
+            EXPLORE PROJECTS →
+        </a>
+
+        <a href="#contact" class="btn secondary">
+            CONTACT ME
+        </a>
+
+    </div>
+
+    <div class="clock" id="clock">
+        00:00:00
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+    <div class="section-label">01 / INTRODUCTION</div>
+
+    <h2 class="section-title">
+        ABOUT <span class="highlight">ME.</span>
+    </h2>
+
+    <div class="about-container">
+
+        <div class="profile-box">
+            👨‍💻
+        </div>
+
+        <div class="about-text">
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                I am an Information Technology student
+                who loves exploring the digital world.
+
+                I am currently learning programming,
+                web development, and computer technology.
+
+                My goal is to become a skilled developer
+                and build useful digital solutions.
+            </p>
+
+            <br>
+
+            <p>
+                STATUS: Learning and improving every day.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+
+    <div class="section-label">02 / MY ABILITIES</div>
+
+    <h2 class="section-title">
+        MY <span class="highlight">SKILLS.</span>
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Learning to create website structures.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Learning layouts, colors and animations.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Exploring interactive website development.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">💻</div>
+            <h3>C Programming</h3>
+            <p>Learning programming fundamentals and logic.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+    <div class="section-label">03 / MY WORK</div>
+
+    <h2 class="section-title">
+        MY <span class="highlight">PROJECTS.</span>
+    </h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <div class="project-image">🌐</div>
+
+            <div class="project-info">
+                <h3>My First Website</h3>
+                <p>
+                    A simple website created using
+                    HTML and CSS.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project-card">
+
+            <div class="project-image">🧮</div>
+
+            <div class="project-info">
+                <h3>Calculator</h3>
+                <p>
+                    A beginner programming project
+                    for practicing logic.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project-card">
+
+            <div class="project-image">🚀</div>
+
+            <div class="project-info">
+                <h3>NEXUS 2077</h3>
+                <p>
+                    My personal futuristic portfolio
+                    website.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+    <div class="section-label">04 / GET IN TOUCH</div>
+
+    <h2 class="section-title">
+        CONTACT <span class="highlight">ME.</span>
+    </h2>
+
+    <div class="contact-box">
+
+        <h3>Let's Connect!</h3>
+
+        <p>
+            Have a project idea or want to work together?
+            Send me a message.
+        </p>
+
+        <form id="contactForm">
+
+            <input type="text"
+            id="name"
+            placeholder="Your Name"
+            required>
+
+            <input type="email"
+            id="email"
+            placeholder="Your Email"
+            required>
+
+            <textarea id="message"
+            rows="5"
+            placeholder="Your Message"
+            required></textarea>
+
+            <button type="submit" class="btn">
+                SEND MESSAGE →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2027 <span>NEXUS 2077</span>.
+        ALL RIGHTS RESERVED.
+    </p>
+
+    <br>
+
+    <p>DESIGNED IN THE DIGITAL UNIVERSE.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// DIGITAL CLOCK
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+    now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+
+    nav.classList.toggle("active");
+
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+    });
+
+});
+
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent(
+        "Portfolio message from " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    // CHANGE THIS TO YOUR EMAIL ADDRESS
+
+    window.location.href =
+    "mailto:your@email.com?subject=" +
+    subject + "&body=" + body;
+
+});
+
+
+// FLOATING PARTICLES
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 70; i++) {
+
+    particles.push({
+
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.5 + 0.2
+
+    });
+
+}
+
+function animateParticles() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = "#00ffff";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#00ffff";
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+</script>
+
+</body>
+  </html>
+      
